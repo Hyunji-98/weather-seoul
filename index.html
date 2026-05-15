@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>날씨</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- ===== 헤더 ===== -->
+    <header class="header">
+      <div class="header__inner">
+        <button
+          type="button"
+          class="location-picker"
+          id="location-trigger"
+          aria-haspopup="listbox"
+          aria-expanded="false"
+        >
+          <span class="location-picker__label">
+            <span class="location-picker__city">서울시</span>
+            <span class="location-picker__district" id="location-district">광진구</span>
+          </span>
+          <svg class="location-picker__chevron" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+            <path d="M3 4.5 L6 7.5 L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+        </button>
+
+        <div class="location-menu" id="location-menu" role="listbox" hidden>
+          <div class="location-menu__header">서울시</div>
+          <ul class="location-menu__list" id="location-list" role="presentation"></ul>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== 메인 ===== -->
+    <main class="main">
+      <!-- Hero (오늘 기온) -->
+      <section class="hero" id="hero">
+        <h2 class="hero__location" id="hero-location">서울시 광진구</h2>
+        <p class="hero__temp" id="hero-temp"><span class="hero__temp-num">--</span><span class="hero__deg">°</span></p>
+        <p class="hero__condition" id="hero-condition">—</p>
+        <p class="hero__highlow" id="hero-highlow">최고 --° &nbsp;·&nbsp; 최저 --°</p>
+      </section>
+
+      <!-- 5일 예보 카드 -->
+      <section class="card forecast-card" aria-label="5일간의 일기예보">
+        <div class="card__header">5일간의 일기예보</div>
+        <ul class="forecast" id="forecast-list"></ul>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p class="footer__text">Powered by WeatherAPI.com</p>
+    </footer>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
